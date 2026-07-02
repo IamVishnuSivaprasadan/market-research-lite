@@ -1,13 +1,19 @@
-from app.services.market_data_service import MarketDataService
+from app.services.console_reporter import ConsoleReporter
+from app.services.market_analysis_service import MarketAnalysisService
 
-service = MarketDataService()
 
-candles = service.get_candles(
-    symbol="^NSEI",
-    interval="5m",
-    period="5d",
-)
+def main():
 
-print(candles[0])
-print(candles[-1])
-print(f"Total Candles: {len(candles)}")
+    service = MarketAnalysisService()
+
+    result = service.analyze(
+        symbol="^NSEI",
+        interval="15m",
+        period="1mo",
+    )
+
+    ConsoleReporter().print_report(result)
+
+
+if __name__ == "__main__":
+    main()
